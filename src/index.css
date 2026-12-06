@@ -1,0 +1,481 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #e5edf8;
+  --bg-canvas-accent:
+    radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
+    radial-gradient(circle at 52% 88%, rgba(99, 102, 241, 0.14), transparent 44%);
+  --bg-rail: rgba(11, 18, 34, 0.84);
+  --bg-header: rgba(255, 255, 255, 0.72);
+  --bg-card: rgba(255, 255, 255, 0.74);
+  --bg-subtle: rgba(248, 251, 255, 0.64);
+  --bg-input: rgba(255, 255, 255, 0.80);
+  --bg-pill: rgba(241, 245, 249, 0.78);
+  --border-card: rgba(255, 255, 255, 0.72);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-input: rgba(148, 163, 184, 0.34);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --glass-highlight-soft: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --text-main: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #64748b;
+  --card-shadow:
+    0 12px 30px -16px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  --card-shadow-hover:
+    0 18px 38px -14px rgba(14, 165, 233, 0.22),
+    0 6px 14px -6px rgba(15, 23, 42, 0.08);
+  --hover-card-bg: rgba(255, 255, 255, 0.80);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #050914;
+  --bg-canvas-accent:
+    radial-gradient(circle at 16% 14%, rgba(6, 182, 212, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(99, 102, 241, 0.20), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.13), transparent 44%);
+  --bg-rail: rgba(6, 10, 22, 0.78);
+  --bg-header: rgba(13, 21, 40, 0.60);
+  --bg-card: rgba(15, 23, 42, 0.56);
+  --bg-subtle: rgba(18, 29, 53, 0.44);
+  --bg-input: rgba(8, 13, 27, 0.68);
+  --bg-pill: rgba(30, 41, 59, 0.72);
+  --border-card: rgba(255, 255, 255, 0.13);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-input: rgba(255, 255, 255, 0.15);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-highlight-soft: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --text-main: #f1f5f9;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
+  --card-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.78),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover:
+    0 20px 44px -14px rgba(56, 189, 248, 0.20),
+    0 8px 18px -6px rgba(0, 0, 0, 0.65);
+  --hover-card-bg: rgba(22, 33, 58, 0.72);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-canvas-accent);
+    color: var(--text-main);
+    transition: background-color 280ms ease, color 220ms ease;
+  }
+}
+
+.pos-glass-rail {
+  background-color: var(--bg-rail);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.06),
+    10px 0 32px -16px rgba(2, 6, 23, 0.45);
+}
+
+.pos-glass-header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border-bottom: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-highlight);
+}
+
+.pos-surface {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--glass-highlight), var(--card-shadow);
+}
+
+.pos-subtle {
+  background-color: var(--bg-subtle);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-highlight-soft);
+}
+
+.pos-glass-dock {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 18, 36, 0.90),
+    rgba(15, 28, 56, 0.85)
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px -12px rgba(2, 6, 23, 0.55);
+}
+
+.pos-glass-hover {
+  transition:
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.pos-glass-hover:hover {
+  transform: translateY(-2px);
+  background-color: var(--hover-card-bg);
+  box-shadow: var(--glass-highlight), var(--card-shadow-hover);
+}
+
+.pos-input {
+  background-color: var(--bg-input);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-input);
+  color: var(--text-main);
+  transition: border-color 160ms ease, box-shadow 180ms ease, background-color 160ms ease;
+}
+
+.pos-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pos-input:focus {
+  border-color: #0ea5e9;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+.pos-text-main {
+  color: var(--text-main);
+}
+
+.pos-text-sub {
+  color: var(--text-sub);
+}
+
+.pos-text-muted {
+  color: var(--text-muted);
+}
+
+.studio-plate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+}
+
+/* Fluid Glass & Motion System */
+@keyframes posOrbFloatA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(42px, 28px, 0) scale(1.08);
+  }
+}
+
+@keyframes posOrbFloatB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-36px, 34px, 0) scale(1.06);
+  }
+}
+
+@keyframes posOrbFloatC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -30px, 0) scale(1.1);
+  }
+}
+
+@keyframes posTabEnter {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posCardEnter {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes posModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posCartItemIn {
+  from {
+    opacity: 0.35;
+    transform: translateX(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes posPop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.11);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes posToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes posBayShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes posLivePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(14, 165, 233, 0);
+  }
+}
+
+.anim-orb-a {
+  animation: posOrbFloatA 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anim-orb-b {
+  animation: posOrbFloatB 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anim-orb-c {
+  animation: posOrbFloatC 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.anim-tab-enter {
+  animation: posTabEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-card-stagger {
+  animation: posCardEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+.anim-backdrop-in {
+  animation: posBackdropIn 200ms ease-out both;
+}
+
+.anim-modal-in {
+  animation: posModalIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-dropdown-in {
+  animation: posDropdownIn 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-cart-item {
+  animation: posCartItemIn 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-pop {
+  animation: posPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.anim-toast-in {
+  animation: posToastIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-bay-shimmer {
+  animation: posBayShimmer 2.2s ease-in-out infinite;
+}
+
+.anim-live-pulse {
+  animation: posLivePulse 2.2s ease-in-out infinite;
+}
+
+.pos-pressable {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.pos-pressable:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.pos-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.pos-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.pos-btn-shine:hover:not(:disabled)::after {
+  transform: translateX(300%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-orb-a,
+  .anim-orb-b,
+  .anim-orb-c,
+  .anim-tab-enter,
+  .anim-card-stagger,
+  .anim-backdrop-in,
+  .anim-modal-in,
+  .anim-dropdown-in,
+  .anim-cart-item,
+  .anim-pop,
+  .anim-toast-in,
+  .anim-bay-shimmer,
+  .anim-live-pulse {
+    animation: none !important;
+  }
+
+  .pos-pressable,
+  .pos-glass-hover,
+  .pos-btn-shine::after {
+    transition: none !important;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.56);
+}
+
+/* Print only the receipt/invoice container */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  .pos-surface,
+  .pos-subtle,
+  .pos-glass-rail,
+  .pos-glass-header,
+  .pos-glass-dock {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

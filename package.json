@@ -1,0 +1,97 @@
+{
+  "name": "carwash-detailing-pos",
+  "version": "1.0.0",
+  "description": "Offline-first Car Wash & Detailing Desktop POS with Vehicle-Tier Pricing, Live Bay Queue, and INR GST Billing",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:vite": "vite --port 5173 --strictPort",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --outfile=dist-electron/main.cjs --external:electron --external:node:* && esbuild electron/preload.ts --bundle --platform=node --format=cjs --outfile=dist-electron/preload.cjs --external:electron",
+    "dev": "npm run build:electron && concurrently -k \"npm:dev:vite\" \"wait-on http://localhost:5173 && electron . --dev\"",
+    "build:ui": "vite build",
+    "build": "npm run build:electron && npm run build:ui",
+    "start": "npm run build && electron .",
+    "pack:win": "npm run build && electron-builder --win --dir",
+    "dist:win": "npm run build && electron-builder --win",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "pos",
+    "car-wash",
+    "detailing",
+    "electron",
+    "sqlite",
+    "gst"
+  ],
+  "author": "SparkBay Studio",
+  "license": "ISC",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.sparkbay.pos",
+    "productName": "SparkBay POS",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SparkBay POS",
+      "uninstallDisplayName": "SparkBay POS",
+      "artifactName": "SparkBay-POS-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "SparkBay-POS-Portable-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "lucide-react": "^1.87.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  }
+}
